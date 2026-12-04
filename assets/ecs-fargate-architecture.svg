@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-labelledby="title description">
+  <title id="title">Amazon ECS Fargate deployment</title>
+  <desc id="description">A container image from Docker Hub runs as an ECS Fargate task, with inbound connectivity controlled by a security group.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172631"/>
+      <stop offset="1" stop-color="#0e171f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8" fill="none" stroke="#5bd6c5" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #edf4f6; }
+      .label { font-size: 13px; font-weight: 700; }
+      .small { font-size: 11px; fill: #9aabb5; }
+      .tiny { font-size: 10px; fill: #9aabb5; }
+    </style>
+  </defs>
+  <rect width="800" height="350" rx="18" fill="url(#background)"/>
+  <text x="34" y="38" class="label" fill="#b8f36b">CONTAINER DEPLOYMENT · AWS</text>
+  <text x="34" y="59" class="small">Docker image → managed container service → inbound rule checks</text>
+
+  <rect x="42" y="126" width="188" height="92" rx="12" fill="#13232d" stroke="#5bd6c5" stroke-opacity=".55"/>
+  <path d="M66 151h28v28H66zm0 0 14-9 14 9m-28 0 14 9 14-9m-14 0v28" fill="none" stroke="#5bd6c5" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="107" y="162" class="label">Docker Hub</text>
+  <text x="107" y="181" class="small">container image</text>
+
+  <path d="M231 172h91" fill="none" stroke="#5bd6c5" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="250" y="157" class="tiny">image pull</text>
+
+  <rect x="333" y="83" width="425" height="206" rx="14" fill="#0c141b" stroke="#87b8ff" stroke-opacity=".55"/>
+  <text x="354" y="109" class="label" fill="#87b8ff">Amazon ECS</text>
+  <text x="354" y="128" class="tiny">Fargate capacity · no EC2 hosts to manage</text>
+
+  <rect x="356" y="147" width="380" height="116" rx="10" fill="#101d26" stroke="#5bd6c5" stroke-opacity=".35"/>
+  <text x="375" y="170" class="small">ECS SERVICE</text>
+  <rect x="379" y="184" width="224" height="57" rx="8" fill="#172b35" stroke="#5bd6c5" stroke-opacity=".5"/>
+  <path d="M397 199h22v22h-22zm0 0 11-7 11 7m-22 0 11 7 11-7m-11 0v22" fill="none" stroke="#5bd6c5" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="432" y="208" class="label">Fargate task</text>
+  <text x="432" y="226" class="tiny">runs the container</text>
+
+  <rect x="620" y="184" width="98" height="57" rx="8" fill="#203528" stroke="#b8f36b" stroke-opacity=".55"/>
+  <path d="M669 194 681 199v9c0 8-5 13-12 17-7-4-12-9-12-17v-9z" fill="none" stroke="#b8f36b" stroke-width="1.3"/>
+  <text x="669" y="237" class="tiny" text-anchor="middle">Security group</text>
+  <path d="M620 212h-15" fill="none" stroke="#b8f36b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="614" y="201" class="tiny" text-anchor="end">inbound rule</text>
+</svg>

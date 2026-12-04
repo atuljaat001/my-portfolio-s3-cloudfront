@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="Atul Saharan — Technical Support Engineer building practical skills in Linux, AWS, Terraform, Docker and Kubernetes.">
+  <meta property="og:title" content="Atul Saharan — Cloud & DevOps Portfolio">
+  <meta property="og:description" content="Production support experience. Hands-on cloud and DevOps projects.">
+  <!-- OPTIONAL SOCIAL PREVIEW IMAGE: add an image at assets/og-cover.jpg (recommended 1200 × 630)
+       and uncomment the next line. -->
+  <!-- <meta property="og:image" content="assets/og-cover.jpg"> -->
+  <title>Atul Saharan | Cloud & DevOps Portfolio</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+
+  <!-- Fonts load from Google Fonts. The page falls back to system fonts if unavailable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d12;
+      --bg-soft: #0d131b;
+      --panel: #101923;
+      --panel-2: #131f2b;
+      --text: #edf4f6;
+      --muted: #9aabb5;
+      --quiet: #71838e;
+      --line: rgba(174, 207, 216, .14);
+      --accent: #b8f36b;
+      --accent-2: #5bd6c5;
+      --blue: #87b8ff;
+      --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Manrope", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+      --radius: 18px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 7%, rgba(91, 214, 197, .09), transparent 32rem),
+        radial-gradient(ellipse at 10% 36%, rgba(184, 243, 107, .045), transparent 28rem),
+        var(--bg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .22;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow { color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .section { padding: 92px 0; border-top: 1px solid var(--line); }
+    #experience, #skills, #education { background: linear-gradient(115deg, rgba(16,25,35,.36), rgba(9,13,18,.12)); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.055em; line-height: 1.08; margin: 9px 0 0; }
+    .section-head p { max-width: 460px; color: var(--muted); margin: 0; font-size: 16px; }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: rgba(9,13,18,.82); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 16px; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: #09110a; background: var(--accent); border-radius: 10px; font: 700 13px var(--mono); box-shadow: 0 0 26px rgba(184,243,107,.18); }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { position: relative; color: var(--muted); font-size: 13px; font-weight: 700; transition: color .2s ease; }
+    .nav-links a:not(.nav-cta):not(.nav-resume)::after { content: ""; position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a[aria-current="location"] { color: var(--text); }
+    .nav-links a:not(.nav-cta):not(.nav-resume):hover::after, .nav-links a:not(.nav-cta):not(.nav-resume):focus-visible::after, .nav-links a:not(.nav-cta):not(.nav-resume)[aria-current="location"]::after { transform: scaleX(1); }
+    .nav-cta { color: var(--accent) !important; padding: 9px 14px; border: 1px solid rgba(184,243,107,.4); border-radius: 999px; }
+    .nav-resume { padding: 8px 11px; color: var(--text) !important; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; transition: color .2s, border-color .2s; }
+    .nav-resume:hover, .nav-resume:focus-visible { color: var(--accent) !important; border-color: rgba(184,243,107,.5); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: min(640px, calc(100svh - 76px)); padding: clamp(56px, 8vh, 82px) 0; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(32px, 5vw, 64px); position: relative; }
+    .hero-copy { position: relative; z-index: 1; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; padding: 7px 11px; border: 1px solid var(--line); background: rgba(16,25,35,.8); border-radius: 999px; color: var(--muted); font: 12px var(--mono); margin-bottom: 25px; }
+    .availability-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 5px rgba(184,243,107,.1); }
+    h1 { margin: 0; font-size: clamp(54px, 7.5vw, 92px); line-height: .99; letter-spacing: -.085em; font-weight: 800; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1px rgba(237,244,246,.72); }
+    .hero-role { font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -.04em; margin: 26px 0 12px; }
+    .hero-description { color: var(--muted); max-width: 620px; margin: 0; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; font-size: 14px; font-weight: 800; transition: transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #0b1208; background: var(--accent); box-shadow: 0 10px 28px rgba(184,243,107,.12); }
+    .button-secondary { border-color: var(--line); background: rgba(16,25,35,.55); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(184,243,107,.5); }
+    .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 34px; color: var(--quiet); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta svg { color: var(--accent-2); }
+
+    /* Terminal-style visual. Replace the visual with your own screenshot if preferred. */
+.hero-visual {
+    min-width: 0;
+    position: relative;
+    isolation: isolate;
+
+    /* Background image with dark overlay */
+    background:
+        linear-gradient(
+            rgba(9, 13, 18, 0.35),
+            rgba(9, 13, 18, 0.65)
+        ),
+        url("assets/hero-background.jpg") center / cover no-repeat;
+
+    min-height: 360px;
+    padding: 40px 28px 48px;
+    border: 1px solid rgba(154, 190, 199, 0.16);
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}    .visual-glow { position: absolute; inset: 12% 8%; border-radius: 50%; background: rgba(91,214,197,.12); filter: blur(65px); }
+    .terminal { position: relative; overflow: hidden; border: 1px solid rgba(154,190,199,.24); border-radius: 17px; background: linear-gradient(145deg, rgba(19,31,43,.97), rgba(10,16,23,.98)); box-shadow: var(--shadow); transform: rotate(.35deg); }
+    .terminal-top { height: 46px; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid var(--line); gap: 7px; }
+    .window-dot { width: 8px; height: 8px; border-radius: 50%; background: #53616b; }
+    .window-dot:first-child { background: #f17c78; } .window-dot:nth-child(2) { background: #e7be65; } .window-dot:nth-child(3) { background: #8dcf85; }
+    .terminal-label { margin-left: auto; color: var(--quiet); font: 10px var(--mono); }
+    .terminal-body { padding: 25px 25px 22px; font: 12px/2 var(--mono); }
+    .terminal-comment { color: #718a92; }
+    .terminal-command { color: var(--accent-2); }
+    .terminal-output { color: #d4e1e2; padding-left: 13px; }
+    .terminal-output .green { color: var(--accent); }
+    .terminal-rule { height: 1px; background: var(--line); margin: 16px 0; }
+    .terminal-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--quiet); font-size: 9px; }
+    .terminal-status strong { color: var(--accent); font-weight: 500; }
+    .floating-chip { position: absolute; right: 10px; bottom: -16px; padding: 11px 14px; border: 1px solid rgba(184,243,107,.2); border-radius: 12px; background: rgba(17,29,34,.96); box-shadow: 0 14px 36px rgba(0,0,0,.2); font: 10px var(--mono); color: var(--muted); }
+    .floating-chip strong { color: var(--accent); display: block; font-size: 13px; margin-bottom: 2px; }
+
+    /* Slim tech strip */
+    .tech-strip { border-block: 1px solid var(--line); background: rgba(16,25,35,.45); }
+    .tech-strip-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .tech-strip-label { color: var(--quiet); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .tech-list { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); flex-wrap: wrap; color: #c2d0d4; font: 12px var(--mono); }
+    .tech-list span::before { content: "▸"; color: var(--accent); margin-right: 7px; }
+
+    /* Experience */
+    .experience-card { display: grid; grid-template-columns: 210px 1fr; gap: 30px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(130deg, rgba(19,31,43,.9), rgba(13,20,28,.8)); }
+    .experience-date { color: var(--accent); font: 12px var(--mono); }
+    .experience-date span { display: block; color: var(--quiet); margin-top: 7px; }
+    .experience-content h3 { font-size: 22px; margin: 0; letter-spacing: -.04em; }
+    .company { color: var(--accent-2); font-size: 14px; margin: 3px 0 14px; font-weight: 700; }
+    .experience-content p { color: var(--muted); margin: 0 0 17px; max-width: 800px; font-size: 15px; }
+    .work-points { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px 20px; margin: 0; padding: 0; list-style: none; }
+    .work-points li { color: var(--muted); font-size: 14px; padding-left: 17px; position: relative; }
+    .work-points li::before { content: ""; position: absolute; width: 6px; height: 6px; top: 8px; left: 0; background: var(--accent); border-radius: 2px; }
+
+    /* Projects */
+    .project-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .filter { cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; background: transparent; color: var(--muted); font: 11px var(--mono); transition: .2s; }
+    .filter:hover, .filter.active { color: #0b1208; background: var(--accent); border-color: var(--accent); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 15px; }
+    .project-card { min-height: 250px; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(17,27,38,.95), rgba(13,19,27,.94)); position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .22s, border-color .22s, background .22s, box-shadow .22s; }
+    .project-card::after { content: ""; position: absolute; width: 170px; height: 170px; right: -90px; top: -95px; border: 1px solid rgba(184,243,107,.12); border-radius: 50%; box-shadow: 0 0 0 18px rgba(184,243,107,.018), 0 0 0 38px rgba(184,243,107,.014); pointer-events: none; }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(184,243,107,.35); background: linear-gradient(145deg, rgba(21,37,47,.98), rgba(13,21,29,.98)); box-shadow: 0 16px 38px rgba(0,0,0,.16); }
+    .project-card[hidden] { display: none; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
+    .project-icon { width: 39px; height: 39px; display: grid; place-items: center; color: var(--accent); border: 1px solid rgba(184,243,107,.22); background: rgba(184,243,107,.06); border-radius: 11px; }
+    .project-type { color: var(--quiet); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .project-card h3 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.045em; }
+    .project-card p { margin: 10px 0 18px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .project-card.linked-card { color: inherit; text-decoration: none; cursor: pointer; }
+    .project-image { display: block; width: 100%; aspect-ratio: 16 / 7; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 11px; object-fit: cover; object-position: center; background: rgba(255,255,255,.025); }
+    .project-image-portrait { aspect-ratio: 16 / 7; object-position: center 60%; }
+    .project-image-homepage { object-position: center top; }
+    .project-post-link { margin: -4px 0 16px; font-size: 13px; font-weight: 800; }
+    .project-post-link a { color: var(--accent); }
+    .project-post-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { padding: 4px 7px; color: #9eafb4; background: rgba(129,164,174,.045); border: 1px solid rgba(129,164,174,.09); border-radius: 6px; font: 9px var(--mono); }
+    .featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "image top" "image title" "image description" "image tags"; gap: 11px 30px; padding: 28px; min-height: 0; }
+    .featured-project .project-top { grid-area: top; margin: 0; }
+    .featured-project h3 { grid-area: title; align-self: end; font-size: clamp(23px,2.4vw,30px); }
+    .featured-project .project-image { grid-area: image; width: 100%; height: 100%; min-height: 250px; margin: 0; aspect-ratio: auto; object-fit: cover; }
+    .featured-project p { grid-area: description; margin: 0; align-self: start; }
+    .featured-project .tags { grid-area: tags; align-self: end; }
+    .project-note { color: var(--quiet); font-size: 13px; margin-top: 20px; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .skill-card { padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16,25,35,.72); }
+    .skill-card h3 { margin: 0 0 17px; display: flex; align-items: center; gap: 10px; font-size: 16px; }
+    .skill-number { color: var(--accent); font: 10px var(--mono); }
+    .skill-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-items span { color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; font-size: 12px; }
+    .learning-card { border-color: rgba(184,243,107,.3); }
+    .learning-card .skill-items span { border-color: rgba(184,243,107,.15); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr .85fr; gap: 50px; align-items: center; }
+    .about-copy p { color: var(--muted); font-size: 16px; margin: 0 0 15px; max-width: 680px; }
+    .about-copy p strong { color: var(--text); font-weight: 700; }
+    .principles { display: grid; gap: 10px; }
+    .principle { display: flex; gap: 14px; align-items: flex-start; padding: 15px; border: 1px solid var(--line); background: rgba(16,25,35,.58); border-radius: 12px; }
+    .principle-index { color: var(--accent); font: 10px var(--mono); padding-top: 3px; }
+    .principle strong { display: block; font-size: 14px; }
+    .principle span:last-child { color: var(--muted); font-size: 13px; }
+
+    /* Education */
+    .education-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .education-card { padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: rgba(16,25,35,.6); }
+    .education-card .year { color: var(--accent); font: 10px var(--mono); }
+    .education-card h3 { margin: 8px 0 3px; font-size: 18px; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Contact */
+    .contact-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: clamp(28px,5vw,54px); border: 1px solid rgba(184,243,107,.25); border-radius: 22px; background: radial-gradient(circle at 85% 35%, rgba(184,243,107,.11), transparent 21rem), linear-gradient(120deg, #14222b, #0e171f); }
+    .contact-panel h2 { margin: 9px 0 12px; font-size: clamp(30px,4vw,46px); letter-spacing: -.06em; line-height: 1.1; }
+    .contact-panel p { max-width: 560px; margin: 0; color: var(--muted); font-size: 15px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+    .contact-links a { color: var(--muted); font: 12px var(--mono); border-bottom: 1px solid transparent; }
+    .contact-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer { padding: 28px 0 38px; color: var(--quiet); font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .back-top { color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 12px; }
+      .nav-resume { padding: 7px 9px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding: 72px 0; }
+      .hero-copy { max-width: 720px; }
+      .hero-visual { width: min(100%, 620px); margin-inline: auto; }
+      .experience-card { grid-template-columns: 1fr; gap: 12px; }
+      .about-grid { grid-template-columns: 1fr; gap: 27px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .section { padding: 70px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; margin-bottom: 28px; gap: 12px; }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 22px 22px; background: rgba(9,13,18,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 66px 0 72px; }
+      h1 { font-size: clamp(54px, 16vw, 78px); }
+      .hero-meta { gap: 13px 20px; }
+      .terminal-body { padding: 20px 16px; font-size: 10px; }
+      .floating-chip { right: 8px; bottom: -16px; }
+      .tech-strip-inner { padding: 18px 0; }
+      .tech-list { gap: 11px 17px; }
+      .project-grid, .skills-grid, .education-row { grid-template-columns: 1fr; }
+      .featured-project { grid-column: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "top" "title" "image" "description" "tags"; gap: 11px; padding: 22px; }
+      .featured-project .project-image { height: auto; min-height: 0; aspect-ratio: 16 / 7; margin: 0 0 5px; }
+      .project-card { min-height: 240px; }
+      .work-points { grid-template-columns: 1fr; }
+      .experience-card { padding: 22px; }
+      .contact-panel { padding: 28px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Atul Saharan home">
+        <span class="brand-mark">AS</span><span>ATUL SAHARAN<span style="color:var(--accent)"></span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a class="nav-resume" href="assets/atul-saharan-resume.pdf" download aria-label="Download résumé as PDF">Resume↓</a>
+        <a class="nav-cta" href="#contact">Let's talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div class="hero-copy">
+        <div class="availability"><span class="availability-dot"></span> OPEN TO CLOUD / DEVOPS OPPORTUNITIES</div>
+        <p class="eyebrow">Technical support · Cloud · DevOps</p>
+        <h1>Atul <span class="outline">Saharan.</span></h1>
+        <p class="hero-role">I keep systems reliable — and build the infrastructure behind them.</p>
+        <p class="hero-description">Technical Support Engineer with production-support experience across government IT portals, now growing deeper into Linux, AWS, Terraform, containers and Kubernetes through hands-on projects.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> New Delhi, India</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg> Practical, project-led learning</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Decorative terminal showing a cloud infrastructure status example">
+        <div class="visual-glow"></div>
+        <div class="terminal">
+          <div class="terminal-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="terminal-label">atul@cloud-lab: ~</span></div>
+          <div class="terminal-body">
+            <div class="terminal-comment"># a little about how I work</div>
+            <div><span class="terminal-command">atul@cloud-lab</span>:<span style="color:#87b8ff">~</span>$ whoami</div>
+            <div class="terminal-output">technical-support-engineer</div>
+            <div><span class="terminal-command">atul@cloud-lab</span>:<span style="color:#87b8ff">~</span>$ focus --current</div>
+            <div class="terminal-output">linux · aws · terraform · docker · kubernetes</div>
+            <div><span class="terminal-command">atul@cloud-lab</span>:<span style="color:#87b8ff">~</span>$ approach</div>
+            <div class="terminal-output"><span class="green">[1]</span> investigate → <span class="green">[2]</span> isolate → <span class="green">[3]</span> resolve → <span class="green">[4]</span> verify</div>
+            <div class="terminal-rule"></div>
+            <div class="terminal-status"><span>LEARNING MODE: <strong>ACTIVE</strong></span><span>BUILD · BREAK · FIX · REPEAT</span></div>
+          </div>
+        </div>
+        <div class="floating-chip"><strong>Hands-on mindset</strong>Learn it. Build it. Troubleshoot it.</div>
+      </div>
+    </section>
+
+    <div class="tech-strip">
+      <div class="container tech-strip-inner">
+        <span class="tech-strip-label">Current toolkit</span>
+        <div class="tech-list"><span>LINUX</span><span>AWS</span><span>CLOUDFRONT</span><span>TERRAFORM</span><span>DOCKER</span><span>KUBERNETES</span><span>GRAFANA</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">01 / Experience</p><h2>Production support.<br>Real-world systems.</h2></div>
+          <p>Supported live government portals through ticket triage, monitoring, production data checks, escalations and post-fix verification.</p>
+        </div>
+        <article class="experience-card reveal">
+          <div class="experience-date">FEB 2025 — OCT 2026<span>New Delhi / India · Full-time</span></div>
+          <div class="experience-content">
+            <h3>Analyst – Technical Support</h3>
+            <div class="company">Amantya Technologies · eTT / Government IT portal support</div>
+            <p>Supported government digital services including Saral Sanchar, Call Before You Dig (CBuD) and Right of Way (RoW). Worked across application support, monitoring, data checks and incident coordination.</p>
+            <ul class="work-points">
+              <li>Handled application support requests for Saral Sanchar, CBuD and RoW, investigating login, access and workflow issues.</li>
+              <li>Monitored Grafana dashboards and application logs to investigate service issues and support escalations.</li>
+              <li>Used read-only MySQL queries to validate production data while preserving data integrity.</li>
+              <li>Coordinated incident updates with senior support and nodal teams, tracking progress against SLAs.</li>
+              <li>Verified fixes after resolution and documented recurring issues and root causes.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">02 / Selected work</p><h2>Built in the lab.<br>Learned by doing.</h2></div>
+          <p>Hands-on builds across AWS, Kubernetes, automation and monitoring. The featured Kubernetes cards open their original LinkedIn write-ups, with project screenshots included here.</p>
+        </div>
+        <div class="project-tools reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="filter" data-filter="cloud" aria-pressed="false">Cloud &amp; AWS</button>
+          <button class="filter" data-filter="containers" aria-pressed="false">Containers &amp; Kubernetes</button>
+          <button class="filter" data-filter="serverless" aria-pressed="false">Serverless</button>
+          <button class="filter" data-filter="security" aria-pressed="false">Security</button>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <a class="project-card linked-card featured-project reveal" data-category="cloud containers" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-amazoneks-kubernetes-activity-7525934947556098048-Yv97" target="_blank" rel="noopener noreferrer" aria-label="View Three-tier chat app on Amazon EKS LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7M9 6.3l7 4"/></svg></span><span class="project-type">01 / Featured · Amazon EKS</span></div>
+            <h3>Three-tier chat app on Amazon EKS</h3>
+            <img class="project-image" src="assets/eks-project-2.jpg" alt="Project screenshot from the Amazon EKS chat application post">
+            <p>Extended the EC2-based Kubernetes build onto Amazon EKS with managed node groups, Helm, application autoscaling, persistent MongoDB storage and ALB Ingress path routing. Added HTTPS with ACM and cluster monitoring with Prometheus and Grafana. After validating the deployment, I removed the AWS resources to avoid ongoing costs.</p>
+            <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Kubernetes</span><span class="tag">ALB</span><span class="tag">HPA</span><span class="tag">Helm</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <article class="project-card reveal" data-category="cloud">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="m16 16 2 2 4-5"/></svg></span><span class="project-type">02 / CloudFront hosting</span></div>
+            <h3>Portfolio website on S3 + CloudFront</h3>
+            <img class="project-image project-image-homepage" src="assets/portfolio-homepage.png" alt="Screenshot of the live Atul Saharan portfolio homepage hosted on CloudFront">
+            <p>Version 1 ran on EC2 with Terraform, Nginx and Certbot. Version 2 serves the static site from an S3 bucket through CloudFront on atulsaharan.cloud, with HTTPS via an ACM certificate in us-east-1. I made the move to lower hosting costs and remove the need to operate and patch an EC2 host. CloudFront's free plan includes WAF checks.</p>
+            <div class="project-post-link"><a href="https://lnkd.in/p/guaE6Xi5" target="_blank" rel="noopener noreferrer">Read the LinkedIn project post ↗</a></div>
+            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">CloudFront</span><span class="tag">ACM</span><span class="tag">WAF</span><span class="tag">Terraform</span><span class="tag">DNS</span></div>
+          </article>
+          <article class="project-card reveal" data-category="security">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span class="project-type">03 / Security learning</span></div>
+            <h3>Security awareness for a static website</h3>
+            <p>While the portfolio ran on EC2, Nginx logs showed automated requests for paths such as .env, wp-config.php and .git/config. The site is static, but those probes highlighted the value of reducing the attack surface. I learned about OWASP ZAP as a tool for scanning my own site; I am not claiming any scan findings or fixes here.</p>
+            <div class="tags"><span class="tag">OWASP ZAP</span><span class="tag">Nginx logs</span><span class="tag">Static website</span><span class="tag">Security basics</span></div>
+          </article>
+          <a class="project-card linked-card reveal" data-category="cloud containers" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_kubernetes-devops-aws-activity-7524143781026181120-nehI" target="_blank" rel="noopener noreferrer" aria-label="View Three-tier chat application on Kubernetes LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8 12 4l8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4"/></svg></span><span class="project-type">04 / Kubernetes</span></div>
+            <h3>Three-tier chat app on Kubernetes (AWS EC2)</h3>
+            <img class="project-image" src="assets/k8s-project-2.jpg" alt="Project screenshot from the three-tier Kubernetes chat application post">
+            <p>Deployed a React, Node.js and MongoDB chat app on a Kubernetes cluster running on AWS EC2. I containerized the frontend and backend, then configured Deployments, Services, a MongoDB StatefulSet with persistent storage, NGINX Ingress, HPA, ConfigMaps and Secrets. The application source came from a public repository; my work focused on the containerization and Kubernetes deployment.</p>
+            <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">NGINX Ingress</span><span class="tag">HPA</span><span class="tag">MongoDB</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <a class="project-card linked-card reveal" data-category="cloud" href="https://lnkd.in/p/gdAp-CBK" target="_blank" rel="noopener noreferrer" aria-label="View AWS Auto Scaling and EC2 LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18h18M5 18V9l7-5 7 5v9M9 18v-5h6v5M3 9h18"/></svg></span><span class="project-type">05 / AWS networking</span></div>
+            <h3>Highly available web app with EC2 Auto Scaling</h3>
+            <img class="project-image" src="assets/aws-autoscaling-architecture.svg" alt="Illustrative AWS architecture: an Application Load Balancer routes traffic to EC2 instances in an Auto Scaling group across two Availability Zones within a VPC">
+            <p>Designed a highly available web app architecture across a VPC with public and private subnets in multiple Availability Zones. An Application Load Balancer distributes incoming requests to EC2 instances managed by an Auto Scaling group, while a NAT Gateway supports outbound access from private subnets.</p>
+            <div class="tags"><span class="tag">VPC</span><span class="tag">ALB</span><span class="tag">EC2 Auto Scaling</span><span class="tag">NAT Gateway</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <a class="project-card linked-card reveal" data-category="cloud containers" href="https://lnkd.in/p/gNZm85Gz" target="_blank" rel="noopener noreferrer" aria-label="View Amazon ECS Fargate project LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v12H4zM8 4h8v3M8 11h8M8 15h5"/></svg></span><span class="project-type">06 / Managed containers</span></div>
+            <h3>Containerized app on Amazon ECS Fargate</h3>
+            <img class="project-image" src="assets/ecs-fargate-architecture.svg" alt="Illustrative diagram of a Docker Hub image deployed as an Amazon ECS Fargate task, with inbound traffic controlled by a security group">
+            <p>Deployed a Docker Hub image as an Amazon ECS Fargate service without managing EC2 hosts. When the service was unreachable, I traced the issue to its security group and corrected the inbound rule—hands-on troubleshooting across container deployment and AWS networking.</p>
+            <div class="tags"><span class="tag">Amazon ECS</span><span class="tag">Fargate</span><span class="tag">Docker</span><span class="tag">Security Groups</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <a class="project-card linked-card reveal" data-category="cloud serverless" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-lambda-docker-activity-7513117994693165056-hFtl" target="_blank" rel="noopener noreferrer" aria-label="View serverless file-to-PDF converter LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8M8 17h6"/></svg></span><span class="project-type">07 / Serverless</span></div>
+            <h3>Serverless file-to-PDF converter on AWS</h3>
+            <img class="project-image project-image-portrait" src="assets/file-to-pdf-converter.jpg" alt="Project diagram showing S3 uploads triggering a Lambda function running LibreOffice in a container, with PDFs, errors and logs sent to separate destinations">
+            <p>Built an S3-triggered Lambda workflow that converts Word, Excel, PowerPoint and image uploads into PDFs using LibreOffice in a Docker container stored in ECR. Results go to separate converted/ and errors/ prefixes, with logs in CloudWatch. I resolved deployment and IAM issues and scoped the trigger to uploads to prevent the function from processing its own output.</p>
+            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Lambda</span><span class="tag">Docker</span><span class="tag">ECR</span><span class="tag">CloudWatch</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <a class="project-card linked-card reveal" data-category="cloud" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-s3-cloudcomputing-activity-7491385400763207680-Kfpy" target="_blank" rel="noopener noreferrer" aria-label="View static website hosting on Amazon S3 LinkedIn post">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4zM7 9h10M7 12h7M7 15h5"/><path d="M8 3h8"/></svg></span><span class="project-type">08 / Static hosting</span></div>
+            <h3>Static website hosting on Amazon S3</h3>
+            <img class="project-image" src="assets/s3-static-site.jpg" alt="Screenshot of the static HTML and CSS website hosted on Amazon S3">
+            <p>Hosted a static HTML/CSS site directly from an S3 website endpoint, with no backend or server to manage. Configured index and error documents, a public-read bucket policy, versioning and same-region replication to a second bucket. Troubleshot root-level index placement and learned that HTTPS requires CloudFront because S3 website endpoints serve HTTP only. Later, I added CloudFront and ACM to the portfolio for HTTPS; see the portfolio hosting project above.</p>
+            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Static website hosting</span><span class="tag">Bucket policy</span><span class="tag">Versioning</span><span class="tag">Same-Region Replication</span><span class="tag">LinkedIn post ↗</span></div>
+          </a>
+          <article class="project-card reveal" data-category="security">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span><span class="project-type">09 / Secure networking</span></div>
+            <h3>Self-hosted WireGuard VPN</h3>
+            <p>Configured a WireGuard VPN on an EC2 instance and troubleshot routing and IPv6 DNS-leak behaviour to make traffic handling more predictable.</p>
+            <div class="tags"><span class="tag">WireGuard</span><span class="tag">EC2</span><span class="tag">Linux</span><span class="tag">Networking</span></div>
+          </article>
+        </div>
+        <p class="project-note">Open the featured AWS and Kubernetes cards to read their LinkedIn posts. The remaining cards summarize additional lab builds.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">03 / Technical toolkit</p><h2>Tools I work with.</h2></div>
+          <p>A practical mix of production support foundations and hands-on infrastructure skills. I keep learning and distinguish working knowledge from tools I am still developing.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><h3><span class="skill-number">01</span> Linux & scripting</h3><div class="skill-items"><span>Linux / Ubuntu</span><span>RHEL fundamentals</span><span>Bash</span><span>systemd</span><span>SSH</span><span>Networking tools</span></div></article>
+          <article class="skill-card reveal"><h3><span class="skill-number">02</span> Cloud & infrastructure</h3><div class="skill-items"><span>AWS EC2</span><span>VPC</span><span>S3</span><span>CloudFront</span><span>ACM</span><span>Lambda</span><span>ECS</span><span>IAM</span><span>Terraform</span></div></article>
+          <article class="skill-card reveal"><h3><span class="skill-number">03</span> Containers & orchestration</h3><div class="skill-items"><span>Docker</span><span>Docker Compose</span><span>Kubernetes</span><span>kubectl</span><span>Helm fundamentals</span><span>Ingress</span></div></article>
+          <article class="skill-card reveal"><h3><span class="skill-number">04</span> Monitoring & operations</h3><div class="skill-items"><span>Grafana</span><span>Prometheus</span><span>Node Exporter</span><span>Logs</span><span>Alerting</span><span>RCA</span></div></article>
+          <article class="skill-card reveal"><h3><span class="skill-number">05</span> Support & databases</h3><div class="skill-items"><span>Incident management</span><span>SLA tracking</span><span>Escalation</span><span>MySQL queries</span><span>SQL fundamentals</span><span>Ticketing</span></div></article>
+          <article class="skill-card reveal"><h3><span class="skill-number">06</span> Security basics</h3><div class="skill-items"><span>AWS WAF</span><span>OWASP ZAP (learning)</span></div></article>
+          <article class="skill-card learning-card reveal"><h3><span class="skill-number">07</span> Currently strengthening</h3><div class="skill-items"><span>Terraform modules</span><span>Remote state</span><span>CI/CD</span><span>Jenkins</span><span>AWS architecture</span><span>Kubernetes operations</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">04 / A little about me</p><h2>Curious by nature.<br>Operational by habit.</h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>I started with a foundation in web development and moved into <strong>technical and production support</strong>. Working on live portals taught me that solving an issue is not just about restarting a service — it is about understanding the symptoms, checking evidence, and validating the result.</p>
+            <p>That same approach drives my cloud and DevOps learning. I prefer building a working lab, breaking something, reading the logs, and fixing it over memorising commands without context.</p>
+            <p>Outside the terminal, I enjoy learning how systems fit together: from DNS and Linux processes to load balancers, containers and monitoring.</p>
+            <!-- OPTIONAL PROFILE PHOTO: save a professional square portrait as assets/atul-profile.jpg.
+                 Then replace the initials block below with:
+                 <img src="assets/atul-profile.jpg" alt="Atul Saharan" class="profile-photo">
+                 Recommended: natural light, plain background, square crop, 700 × 700 px or larger. -->
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><span class="principle-index">01</span><div><strong>Understand before changing</strong><span>Check logs, metrics and evidence before acting.</span></div></div>
+            <div class="principle"><span class="principle-index">02</span><div><strong>Automate repeatable work</strong><span>Use scripts and infrastructure as code where they help.</span></div></div>
+            <div class="principle"><span class="principle-index">03</span><div><strong>Verify the outcome</strong><span>Confirm service health after every fix or deployment.</span></div></div>
+            <div class="principle"><span class="principle-index">04</span><div><strong>Keep learning in public</strong><span>Document projects, lessons and troubleshooting work.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal"><div><p class="eyebrow">05 / Education</p><h2>Learning foundations.</h2></div></div>
+        <div class="education-row">
+          <article class="education-card reveal"><span class="year">2022 — 2024</span><h3>Master of Computer Applications (MCA)</h3><p>IIMT University, Meerut</p></article>
+          <article class="education-card reveal"><span class="year">2021</span><h3>Bachelor of Arts (BA)</h3><p>CCS University, Meerut</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">06 / Contact</p>
+            <h2>Let's build something<br>reliable together.</h2>
+            <p>Open to opportunities in application support, cloud operations and DevOps. Also happy to connect with people who enjoy building and troubleshooting infrastructure.</p>
+            <div class="contact-links">
+              <a href="mailto:jaatatul877@gmail.com">jaatatul877@gmail.com</a>
+              <a href="https://www.linkedin.com/in/atul-sharan-7812581a1/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+              <a href="https://github.com/atul1603" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:jaatatul877@gmail.com">Email me ↗</a>
+            <a class="button button-secondary" href="assets/atul-saharan-resume.pdf" download>Download resume (PDF) ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> ATUL SAHARAN · BUILT WITH CURIOSITY & A TERMINAL</span>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const navSectionLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]:not(.nav-cta)'));
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        const activeEntry = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
+        if (!activeEntry) return;
+        navSectionLinks.forEach(link => {
+          if (link.hash === `#${activeEntry.target.id}`) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      navSectionLinks.forEach(link => {
+        const section = document.querySelector(link.hash);
+        if (section) navObserver.observe(section);
+      });
+    }
+
+    // Project category filters
+    const filterButtons = document.querySelectorAll('.filter');
+    const projectGrid = document.getElementById('projectGrid');
+    const projectCards = projectGrid.querySelectorAll('.project-card');
+
+    function layoutProjectCards() {
+      projectCards.forEach(card => {
+        card.style.gridRowEnd = '';
+      });
+
+      if (window.matchMedia('(max-width: 680px)').matches) {
+        projectGrid.style.gridAutoRows = 'auto';
+        return;
+      }
+
+      const rowGap = parseFloat(getComputedStyle(projectGrid).rowGap);
+      const rowHeight = 1;
+      const visibleCards = Array.from(projectCards).filter(card => !card.hidden);
+      const cardHeights = visibleCards.map(card => card.getBoundingClientRect().height);
+
+      projectGrid.style.gridAutoRows = `${rowHeight}px`;
+      visibleCards.forEach((card, index) => {
+        const rowSpan = Math.ceil((cardHeights[index] + rowGap) / (rowHeight + rowGap));
+        card.style.gridRowEnd = `span ${rowSpan}`;
+      });
+    }
+
+    layoutProjectCards();
+    window.addEventListener('load', layoutProjectCards, { once: true });
+    window.addEventListener('resize', layoutProjectCards);
+
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      projectCards.forEach(card => {
+        const categories = card.dataset.category.split(' ');
+        card.hidden = filter !== 'all' && !categories.includes(filter);
+      });
+      layoutProjectCards();
+    }));
+
+    // Subtle scroll reveal. Content remains visible when reduced motion is enabled.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

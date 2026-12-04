@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-labelledby="title description">
+  <title id="title">AWS VPC with EC2 Auto Scaling</title>
+  <desc id="description">An Application Load Balancer routes internet traffic to EC2 instances in private subnets across two Availability Zones.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172631"/>
+      <stop offset="1" stop-color="#0e171f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8" fill="none" stroke="#5bd6c5" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #edf4f6; }
+      .label { font-size: 13px; font-weight: 700; }
+      .small { font-size: 11px; fill: #9aabb5; }
+      .tiny { font-size: 10px; fill: #9aabb5; }
+    </style>
+  </defs>
+  <rect width="800" height="350" rx="18" fill="url(#background)"/>
+  <text x="34" y="38" class="label" fill="#b8f36b">HIGH AVAILABILITY · AWS</text>
+  <text x="34" y="59" class="small">Internet traffic → load balancing → scalable compute</text>
+
+  <rect x="34" y="132" width="92" height="54" rx="10" fill="#13232d" stroke="#5bd6c5" stroke-opacity=".55"/>
+  <circle cx="57" cy="159" r="10" fill="none" stroke="#5bd6c5" stroke-width="1.5"/>
+  <path d="M47 159h20M57 149v20M50 152l14 14m0-14-14 14" stroke="#5bd6c5" stroke-width="1"/>
+  <text x="75" y="156" class="small">Internet</text>
+  <text x="75" y="172" class="tiny">users</text>
+
+  <rect x="154" y="78" width="612" height="238" rx="14" fill="#0c141b" stroke="#87b8ff" stroke-opacity=".55"/>
+  <text x="173" y="102" class="label" fill="#87b8ff">Amazon VPC</text>
+
+  <rect x="172" y="116" width="276" height="181" rx="10" fill="#101d26" stroke="#5bd6c5" stroke-opacity=".3"/>
+  <rect x="462" y="116" width="286" height="181" rx="10" fill="#101d26" stroke="#5bd6c5" stroke-opacity=".3"/>
+  <text x="188" y="137" class="small">Availability Zone A</text>
+  <text x="478" y="137" class="small">Availability Zone B</text>
+
+  <rect x="187" y="148" width="246" height="49" rx="8" fill="#142832" stroke="#5bd6c5" stroke-opacity=".38"/>
+  <rect x="477" y="148" width="256" height="49" rx="8" fill="#142832" stroke="#5bd6c5" stroke-opacity=".38"/>
+  <text x="200" y="168" class="tiny">PUBLIC SUBNET</text>
+  <text x="490" y="168" class="tiny">PUBLIC SUBNET</text>
+  <rect x="325" y="158" width="256" height="31" rx="7" fill="#203528" stroke="#b8f36b" stroke-opacity=".65"/>
+  <text x="453" y="178" class="small" text-anchor="middle" fill="#b8f36b">Application Load Balancer</text>
+
+  <rect x="187" y="210" width="246" height="72" rx="8" fill="#18232c" stroke="#87b8ff" stroke-opacity=".3"/>
+  <rect x="477" y="210" width="256" height="72" rx="8" fill="#18232c" stroke="#87b8ff" stroke-opacity=".3"/>
+  <text x="200" y="230" class="tiny">PRIVATE SUBNET</text>
+  <text x="490" y="230" class="tiny">PRIVATE SUBNET</text>
+  <rect x="210" y="240" width="198" height="29" rx="6" fill="#172b35" stroke="#5bd6c5" stroke-opacity=".45"/>
+  <rect x="501" y="240" width="207" height="29" rx="6" fill="#172b35" stroke="#5bd6c5" stroke-opacity=".45"/>
+  <text x="309" y="259" class="small" text-anchor="middle">EC2 instance · ASG</text>
+  <text x="605" y="259" class="small" text-anchor="middle">EC2 instance · ASG</text>
+
+  <path d="M126 159h183" fill="none" stroke="#5bd6c5" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M453 190v28h-44v18M453 218h152v20" fill="none" stroke="#5bd6c5" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="34" y="210" class="tiny">HTTPS</text>
+  <text x="620" y="304" class="tiny">Instances scale with demand</text>
+</svg>
