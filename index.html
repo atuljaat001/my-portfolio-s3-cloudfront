@@ -178,20 +178,22 @@
     .project-type { color: var(--quiet); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
     .project-card h3 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.045em; }
     .project-card p { margin: 10px 0 18px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-    .project-card.linked-card { color: inherit; text-decoration: none; cursor: pointer; }
     .project-image { display: block; width: 100%; aspect-ratio: 16 / 7; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 11px; object-fit: cover; object-position: center; background: rgba(255,255,255,.025); }
     .project-image-portrait { aspect-ratio: 16 / 7; object-position: center 60%; }
     .project-image-homepage { object-position: center top; }
-    .project-post-link { margin: -4px 0 16px; font-size: 13px; font-weight: 800; }
-    .project-post-link a { color: var(--accent); }
-    .project-post-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; }
+    .project-action { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(16,25,35,.75); color: var(--text); font: 10px var(--mono); transition: transform .2s, border-color .2s, background .2s; }
+    .project-action:hover { transform: translateY(-1px); border-color: rgba(184,243,107,.5); }
+    .project-action-primary { color: #0b1208; border-color: var(--accent); background: var(--accent); font-weight: 500; }
+    .project-action-primary:hover { background: #c8fa86; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
     .tag { padding: 4px 7px; color: #9eafb4; background: rgba(129,164,174,.045); border: 1px solid rgba(129,164,174,.09); border-radius: 6px; font: 9px var(--mono); }
-    .featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "image top" "image title" "image description" "image tags"; gap: 11px 30px; padding: 28px; min-height: 0; }
+    .featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); grid-template-rows: auto auto minmax(0,1fr) auto auto; grid-template-areas: "image top" "image title" "image description" "image actions" "image tags"; gap: 11px 30px; padding: 28px; min-height: 0; }
     .featured-project .project-top { grid-area: top; margin: 0; }
     .featured-project h3 { grid-area: title; align-self: end; font-size: clamp(23px,2.4vw,30px); }
     .featured-project .project-image { grid-area: image; width: 100%; height: 100%; min-height: 250px; margin: 0; aspect-ratio: auto; object-fit: cover; }
     .featured-project p { grid-area: description; margin: 0; align-self: start; }
+    .featured-project .project-actions { grid-area: actions; margin: 0; }
     .featured-project .tags { grid-area: tags; align-self: end; }
     .project-note { color: var(--quiet); font-size: 13px; margin-top: 20px; }
 
@@ -369,7 +371,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div><p class="eyebrow">02 / Selected work</p><h2>Built in the lab.<br>Learned by doing.</h2></div>
-          <p>Hands-on builds across AWS, Kubernetes, automation and monitoring. The featured Kubernetes cards open their original LinkedIn write-ups, with project screenshots included here.</p>
+          <p>Hands-on builds across AWS, Kubernetes, automation and monitoring. Projects with LinkedIn write-ups have dedicated post buttons, alongside project screenshots and summaries.</p>
         </div>
         <div class="project-tools reveal" role="group" aria-label="Filter projects">
           <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
@@ -377,21 +379,23 @@
           <button class="filter" data-filter="containers" aria-pressed="false">Containers &amp; Kubernetes</button>
           <button class="filter" data-filter="serverless" aria-pressed="false">Serverless</button>
           <button class="filter" data-filter="security" aria-pressed="false">Security</button>
+          <button class="filter" data-filter="terraform" aria-pressed="false">Terraform</button>
         </div>
         <div class="project-grid" id="projectGrid">
-          <a class="project-card linked-card featured-project reveal" data-category="cloud containers" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-amazoneks-kubernetes-activity-7525934947556098048-Yv97" target="_blank" rel="noopener noreferrer" aria-label="View Three-tier chat app on Amazon EKS LinkedIn post">
+          <article class="project-card featured-project reveal" data-category="cloud containers">
             <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7M9 6.3l7 4"/></svg></span><span class="project-type">01 / Featured · Amazon EKS</span></div>
             <h3>Three-tier chat app on Amazon EKS</h3>
             <img class="project-image" src="assets/eks-project-2.jpg" alt="Project screenshot from the Amazon EKS chat application post">
             <p>Extended the EC2-based Kubernetes build onto Amazon EKS with managed node groups, Helm, application autoscaling, persistent MongoDB storage and ALB Ingress path routing. Added HTTPS with ACM and cluster monitoring with Prometheus and Grafana. After validating the deployment, I removed the AWS resources to avoid ongoing costs.</p>
-            <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Kubernetes</span><span class="tag">ALB</span><span class="tag">HPA</span><span class="tag">Helm</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
-          <article class="project-card reveal" data-category="cloud">
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-amazoneks-kubernetes-activity-7525934947556098048-Yv97" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Kubernetes</span><span class="tag">ALB</span><span class="tag">HPA</span><span class="tag">Helm</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud terraform">
             <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="m16 16 2 2 4-5"/></svg></span><span class="project-type">02 / CloudFront hosting</span></div>
             <h3>Portfolio website on S3 + CloudFront</h3>
             <img class="project-image project-image-homepage" src="assets/portfolio-homepage.png" alt="Screenshot of the live Atul Saharan portfolio homepage hosted on CloudFront">
             <p>Version 1 ran on EC2 with Terraform, Nginx and Certbot. Version 2 serves the static site from an S3 bucket through CloudFront on atulsaharan.cloud, with HTTPS via an ACM certificate in us-east-1. I made the move to lower hosting costs and remove the need to operate and patch an EC2 host. CloudFront's free plan includes WAF checks.</p>
-            <div class="project-post-link"><a href="https://lnkd.in/p/guaE6Xi5" target="_blank" rel="noopener noreferrer">Read the LinkedIn project post ↗</a></div>
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://lnkd.in/p/guaE6Xi5" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
             <div class="tags"><span class="tag">Amazon S3</span><span class="tag">CloudFront</span><span class="tag">ACM</span><span class="tag">WAF</span><span class="tag">Terraform</span><span class="tag">DNS</span></div>
           </article>
           <article class="project-card reveal" data-category="security">
@@ -400,49 +404,65 @@
             <p>While the portfolio ran on EC2, Nginx logs showed automated requests for paths such as .env, wp-config.php and .git/config. The site is static, but those probes highlighted the value of reducing the attack surface. I learned about OWASP ZAP as a tool for scanning my own site; I am not claiming any scan findings or fixes here.</p>
             <div class="tags"><span class="tag">OWASP ZAP</span><span class="tag">Nginx logs</span><span class="tag">Static website</span><span class="tag">Security basics</span></div>
           </article>
-          <a class="project-card linked-card reveal" data-category="cloud containers" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_kubernetes-devops-aws-activity-7524143781026181120-nehI" target="_blank" rel="noopener noreferrer" aria-label="View Three-tier chat application on Kubernetes LinkedIn post">
+          <article class="project-card reveal" data-category="cloud containers">
             <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8 12 4l8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8M8 6l8 4"/></svg></span><span class="project-type">04 / Kubernetes</span></div>
             <h3>Three-tier chat app on Kubernetes (AWS EC2)</h3>
             <img class="project-image" src="assets/k8s-project-2.jpg" alt="Project screenshot from the three-tier Kubernetes chat application post">
             <p>Deployed a React, Node.js and MongoDB chat app on a Kubernetes cluster running on AWS EC2. I containerized the frontend and backend, then configured Deployments, Services, a MongoDB StatefulSet with persistent storage, NGINX Ingress, HPA, ConfigMaps and Secrets. The application source came from a public repository; my work focused on the containerization and Kubernetes deployment.</p>
-            <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">NGINX Ingress</span><span class="tag">HPA</span><span class="tag">MongoDB</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
-          <a class="project-card linked-card reveal" data-category="cloud" href="https://lnkd.in/p/gdAp-CBK" target="_blank" rel="noopener noreferrer" aria-label="View AWS Auto Scaling and EC2 LinkedIn post">
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_kubernetes-devops-aws-activity-7524143781026181120-nehI" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">NGINX Ingress</span><span class="tag">HPA</span><span class="tag">MongoDB</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud">
             <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18h18M5 18V9l7-5 7 5v9M9 18v-5h6v5M3 9h18"/></svg></span><span class="project-type">05 / AWS networking</span></div>
             <h3>Highly available web app with EC2 Auto Scaling</h3>
             <img class="project-image" src="assets/aws-autoscaling-architecture.svg" alt="Illustrative AWS architecture: an Application Load Balancer routes traffic to EC2 instances in an Auto Scaling group across two Availability Zones within a VPC">
             <p>Designed a highly available web app architecture across a VPC with public and private subnets in multiple Availability Zones. An Application Load Balancer distributes incoming requests to EC2 instances managed by an Auto Scaling group, while a NAT Gateway supports outbound access from private subnets.</p>
-            <div class="tags"><span class="tag">VPC</span><span class="tag">ALB</span><span class="tag">EC2 Auto Scaling</span><span class="tag">NAT Gateway</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
-          <a class="project-card linked-card reveal" data-category="cloud containers" href="https://lnkd.in/p/gNZm85Gz" target="_blank" rel="noopener noreferrer" aria-label="View Amazon ECS Fargate project LinkedIn post">
-            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v12H4zM8 4h8v3M8 11h8M8 15h5"/></svg></span><span class="project-type">06 / Managed containers</span></div>
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://lnkd.in/p/gdAp-CBK" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">VPC</span><span class="tag">ALB</span><span class="tag">EC2 Auto Scaling</span><span class="tag">NAT Gateway</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud terraform">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 21 8v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/><path d="M8 5.2v5M16 5.2v5"/></svg></span><span class="project-type">06 / Terraform networking</span></div>
+            <h3>AWS VPC infrastructure with Terraform</h3>
+            <img class="project-image" src="assets/terraform-vpc-architecture.svg" alt="Architecture diagram showing Terraform provisioning an AWS VPC with public and private subnets across two Availability Zones, an Internet Gateway, a NAT Gateway and an Ubuntu EC2 instance">
+            <p>Provisioned a configurable AWS VPC with public and private subnets across Availability Zones, an Internet Gateway, a NAT Gateway and route tables. The configuration also launches an Ubuntu EC2 instance in a public subnet and exposes key network details through Terraform outputs.</p>
+            <div class="project-actions" aria-label="Project links">
+              <a class="project-action project-action-primary" href="https://lnkd.in/p/dJYUhnY4" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a>
+              <a class="project-action" href="https://github.com/atuljaat001/VPC-using-tf" target="_blank" rel="noopener noreferrer">Explore the GitHub repo ↗</a>
+            </div>
+            <div class="tags"><span class="tag">AWS VPC</span><span class="tag">Terraform</span><span class="tag">Public &amp; private subnets</span><span class="tag">NAT Gateway</span><span class="tag">EC2</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud containers">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v12H4zM8 4h8v3M8 11h8M8 15h5"/></svg></span><span class="project-type">07 / Managed containers</span></div>
             <h3>Containerized app on Amazon ECS Fargate</h3>
             <img class="project-image" src="assets/ecs-fargate-architecture.svg" alt="Illustrative diagram of a Docker Hub image deployed as an Amazon ECS Fargate task, with inbound traffic controlled by a security group">
             <p>Deployed a Docker Hub image as an Amazon ECS Fargate service without managing EC2 hosts. When the service was unreachable, I traced the issue to its security group and corrected the inbound rule—hands-on troubleshooting across container deployment and AWS networking.</p>
-            <div class="tags"><span class="tag">Amazon ECS</span><span class="tag">Fargate</span><span class="tag">Docker</span><span class="tag">Security Groups</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
-          <a class="project-card linked-card reveal" data-category="cloud serverless" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-lambda-docker-activity-7513117994693165056-hFtl" target="_blank" rel="noopener noreferrer" aria-label="View serverless file-to-PDF converter LinkedIn post">
-            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8M8 17h6"/></svg></span><span class="project-type">07 / Serverless</span></div>
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://lnkd.in/p/gNZm85Gz" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">Amazon ECS</span><span class="tag">Fargate</span><span class="tag">Docker</span><span class="tag">Security Groups</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud serverless">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 14h8M8 17h6"/></svg></span><span class="project-type">08 / Serverless</span></div>
             <h3>Serverless file-to-PDF converter on AWS</h3>
             <img class="project-image project-image-portrait" src="assets/file-to-pdf-converter.jpg" alt="Project diagram showing S3 uploads triggering a Lambda function running LibreOffice in a container, with PDFs, errors and logs sent to separate destinations">
             <p>Built an S3-triggered Lambda workflow that converts Word, Excel, PowerPoint and image uploads into PDFs using LibreOffice in a Docker container stored in ECR. Results go to separate converted/ and errors/ prefixes, with logs in CloudWatch. I resolved deployment and IAM issues and scoped the trigger to uploads to prevent the function from processing its own output.</p>
-            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Lambda</span><span class="tag">Docker</span><span class="tag">ECR</span><span class="tag">CloudWatch</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
-          <a class="project-card linked-card reveal" data-category="cloud" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-s3-cloudcomputing-activity-7491385400763207680-Kfpy" target="_blank" rel="noopener noreferrer" aria-label="View static website hosting on Amazon S3 LinkedIn post">
-            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4zM7 9h10M7 12h7M7 15h5"/><path d="M8 3h8"/></svg></span><span class="project-type">08 / Static hosting</span></div>
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-lambda-docker-activity-7513117994693165056-hFtl" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Lambda</span><span class="tag">Docker</span><span class="tag">ECR</span><span class="tag">CloudWatch</span></div>
+          </article>
+          <article class="project-card reveal" data-category="cloud">
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4zM7 9h10M7 12h7M7 15h5"/><path d="M8 3h8"/></svg></span><span class="project-type">09 / Static hosting</span></div>
             <h3>Static website hosting on Amazon S3</h3>
             <img class="project-image" src="assets/s3-static-site.jpg" alt="Screenshot of the static HTML and CSS website hosted on Amazon S3">
             <p>Hosted a static HTML/CSS site directly from an S3 website endpoint, with no backend or server to manage. Configured index and error documents, a public-read bucket policy, versioning and same-region replication to a second bucket. Troubleshot root-level index placement and learned that HTTPS requires CloudFront because S3 website endpoints serve HTTP only. Later, I added CloudFront and ACM to the portfolio for HTTPS; see the portfolio hosting project above.</p>
-            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Static website hosting</span><span class="tag">Bucket policy</span><span class="tag">Versioning</span><span class="tag">Same-Region Replication</span><span class="tag">LinkedIn post ↗</span></div>
-          </a>
+            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-s3-cloudcomputing-activity-7491385400763207680-Kfpy" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
+            <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Static website hosting</span><span class="tag">Bucket policy</span><span class="tag">Versioning</span><span class="tag">Same-Region Replication</span></div>
+          </article>
           <article class="project-card reveal" data-category="security">
-            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span><span class="project-type">09 / Secure networking</span></div>
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span><span class="project-type">10 / Secure networking</span></div>
             <h3>Self-hosted WireGuard VPN</h3>
             <p>Configured a WireGuard VPN on an EC2 instance and troubleshot routing and IPv6 DNS-leak behaviour to make traffic handling more predictable.</p>
             <div class="tags"><span class="tag">WireGuard</span><span class="tag">EC2</span><span class="tag">Linux</span><span class="tag">Networking</span></div>
           </article>
         </div>
-        <p class="project-note">Open the featured AWS and Kubernetes cards to read their LinkedIn posts. The remaining cards summarize additional lab builds.</p>
+        <p class="project-note">Each available LinkedIn write-up has its own button; the Terraform VPC card also links to its source repository.</p>
       </div>
     </section>
 
