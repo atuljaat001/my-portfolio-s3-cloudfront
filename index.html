@@ -267,7 +267,7 @@
       .tech-strip-inner { padding: 18px 0; }
       .tech-list { gap: 11px 17px; }
       .project-grid, .skills-grid, .education-row { grid-template-columns: 1fr; }
-      .featured-project { grid-column: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "top" "title" "image" "description" "tags"; gap: 11px; padding: 22px; }
+      .featured-project { grid-column: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto; grid-template-areas: "top" "title" "image" "description" "actions" "tags"; gap: 11px; padding: 22px; }
       .featured-project .project-image { height: auto; min-height: 0; aspect-ratio: 16 / 7; margin: 0 0 5px; }
       .project-card { min-height: 240px; }
       .work-points { grid-template-columns: 1fr; }
@@ -383,12 +383,15 @@
         </div>
         <div class="project-grid" id="projectGrid">
           <article class="project-card featured-project reveal" data-category="cloud containers">
-            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7M9 6.3l7 4"/></svg></span><span class="project-type">01 / Featured · Amazon EKS</span></div>
-            <h3>Three-tier chat app on Amazon EKS</h3>
-            <img class="project-image" src="assets/eks-project-2.jpg" alt="Project screenshot from the Amazon EKS chat application post">
-            <p>Extended the EC2-based Kubernetes build onto Amazon EKS with managed node groups, Helm, application autoscaling, persistent MongoDB storage and ALB Ingress path routing. Added HTTPS with ACM and cluster monitoring with Prometheus and Grafana. After validating the deployment, I removed the AWS resources to avoid ongoing costs.</p>
-            <div class="project-actions" aria-label="Project links"><a class="project-action project-action-primary" href="https://www.linkedin.com/posts/atul-sharan-7812581a1_aws-amazoneks-kubernetes-activity-7525934947556098048-Yv97" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a></div>
-            <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Kubernetes</span><span class="tag">ALB</span><span class="tag">HPA</span><span class="tag">Helm</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+            <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7M9 6.3l7 4"/></svg></span><span class="project-type">01 / Featured · Amazon EKS &amp; Terraform</span></div>
+            <h3>Three-tier Notes app on Amazon EKS</h3>
+            <img class="project-image" src="assets/notes-app-eks-architecture.png" alt="Architecture diagram for the three-tier Notes app running on Amazon EKS, provisioned with Terraform">
+            <p>Built and deployed a three-tier Notes app on Amazon EKS using Terraform for the VPC, EKS cluster, managed node group, IAM and load balancer controller. Kubernetes manifests deploy the frontend, backend and MySQL StatefulSet, with an ALB Ingress routing traffic and EBS persistent storage for data.</p>
+            <div class="project-actions" aria-label="Project links">
+              <a class="project-action project-action-primary" href="https://lnkd.in/p/gQ6U83hK" target="_blank" rel="noopener noreferrer">Read the LinkedIn post ↗</a>
+              <a class="project-action" href="https://github.com/atuljaat001/notes-app-eks-terraform" target="_blank" rel="noopener noreferrer">Explore the GitHub repo ↗</a>
+            </div>
+            <div class="tags"><span class="tag">Amazon EKS</span><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">ALB</span><span class="tag">MySQL</span><span class="tag">EBS</span></div>
           </article>
           <article class="project-card reveal" data-category="cloud terraform">
             <div class="project-top"><span class="project-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="m16 16 2 2 4-5"/></svg></span><span class="project-type">02 / CloudFront hosting</span></div>
